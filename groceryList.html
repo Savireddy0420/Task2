@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Grocery List App</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f4f6;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    h1 {
+      color: #111827;
+    }
+
+    input {
+      padding: 10px;
+      width: 250px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+
+    button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      background-color: #10b981;
+      color: white;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background-color: #059669;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      width: 300px;
+      margin: 20px auto;
+      text-align: left;
+    }
+
+    li {
+      background: #ffffff8c;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>🛒 Grocery List App</h1>
+  <input type="text" id="itemInput" placeholder="Enter grocery item">
+  <button onclick="addItem()">Add Item</button>
+  <button onclick="clearList()">Clear All</button>
+
+  <ul id="itemList"></ul>
+
+  <script>
+    let groceries = [];
+
+    function addItem() {
+      const input = document.getElementById("itemInput");
+      const item = input.value.trim();
+
+      if (item === "") {
+        alert("Please enter an item!");
+        return;
+      }
+
+      groceries.push(item);
+      input.value = "";
+      displayList();
+    }
+
+    function clearList() {
+      groceries = [];
+      displayList();
+    }
+
+    function displayList() {
+      const list = document.getElementById("itemList");
+      list.innerHTML = "";
+      groceries.forEach(grocery => {
+        const li = document.createElement("li");
+        li.textContent = grocery;
+        list.appendChild(li);
+      });
+    }
+  </script>
+</body>
+</html>
